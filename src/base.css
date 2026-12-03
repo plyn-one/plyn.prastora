@@ -131,9 +131,11 @@
   /* a fold (data-l="fold"): a list that shows in full where there is room and waits behind a label where there is not
      (up to 50em). No script: a checkbox with data-fold, placed before the fold, keeps the state; a label with
      data-fold-label for it shows only on the narrow screen. */
-  :where(input[data-fold]) { position: absolute; inline-size: 2.5rem; block-size: 2.5rem; opacity: 0; pointer-events: none; }
+  /* where the fold is open the checkbox and its label are not there: no unlabelled stop for the keyboard */
+  :where(input[data-fold]) { display: none; }
   :where([data-fold-label]) { display: none; }
   @media (width <= 50em) {
+    :where(input[data-fold]) { display: block; position: absolute; inline-size: 2.5rem; block-size: 2.5rem; opacity: 0; pointer-events: none; }
     :where([data-fold-label]) { display: inline-flex; align-items: center; min-block-size: var(--target); cursor: pointer; font-weight: 550; }
     :where([data-l=fold]) { display: none; }
     :where(input[data-fold]:checked) ~ :where([data-l=fold]) { display: block; }
