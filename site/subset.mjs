@@ -73,7 +73,8 @@ function needsOfSelector(sel) {
   let alts = [new Set()];
   const add = atom => { for (const a of alts) a.add(atom); };
   let i = 0;
-  const name = () => { const m = /^-?[_a-zA-Z -￿][-_a-zA-Z0-9 -￿]*/.exec(sel.slice(i)); i += m ? m[0].length : 0; return m ? m[0] : ''; };
+  const name = () => { const m = /^-?(?:[_a-zA-Z]|\P{ASCII})(?:[-_a-zA-Z0-9]|\P{ASCII})*/u.exec(sel.slice(i)); i += m ? m[0].length : 0; return m ? m[0] : ''; };
+  const unused = () => { const m = /^-?[_a-zA-Z -￿][-_a-zA-Z0-9 -￿]*/.exec(sel.slice(i)); i += m ? m[0].length : 0; return m ? m[0] : ''; };
   let compoundStart = true;
   while (i < sel.length) {
     const c = sel[i];
