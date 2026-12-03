@@ -8,6 +8,7 @@
 // of the frame the canvas takes k of what the window grows). What the window has beyond the canvas is margin.
 // Everything inside the canvas is in units, so its composition holds exactly whatever the growth.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { index } from './subset.mjs';
 
 // The version of a release lives here only. A release: set it, run this script, land, then tag v<VERSION>.
 // core.css, CONNECT.md and README.md are written from it, so no text names an old version.
@@ -196,10 +197,13 @@ for (const v of variants) {
   writeFileSync(`lab/${v.id}/index.html`, labPage(v));
   if (v.core) {
     writeFileSync('core.css', css(v));
-    writeFileSync('core.min.css', minify(css(v)));
+    // each minified core has beside it the index of its rules (subset.mjs), from which a page's first-paint rules are
+    // chosen: core.min.css and core.rules.json, core-<palette>.min.css and core-<palette>.rules.json
+    const built = (name, text) => { writeFileSync(`${name}.min.css`, text); writeFileSync(`${name}.rules.json`, JSON.stringify(index(text))); };
+    built('core', minify(css(v)));
     // a palette is a part of its own in the sources and none in a page: each is built into a core of its own, so a page
     // links one stylesheet with the colours it wants
-    for (const p of PALETTES) writeFileSync(`core-${p}.min.css`, minify(css(v) + '\n' + readFileSync(`src/palette/${p}.css`, 'utf8')));
+    for (const p of PALETTES) built(`core-${p}`, minify(css(v) + '\n' + readFileSync(`src/palette/${p}.css`, 'utf8')));
   }
 }
 writeFileSync('lab/index.html', labIndex());
@@ -212,7 +216,7 @@ import { cpSync, rmSync, readdirSync } from 'node:fs';
 // site/try/ is not written here: work pages are made in it directly; everything else of site/ is written anew
 mkdirSync('site', { recursive: true });
 for (const f of readdirSync('site')) if (f !== 'try') rmSync(`site/${f}`, { recursive: true, force: true });
-for (const f of ['core.css', 'core.min.css', ...PALETTES.map(p => `core-${p}.min.css`), 'MANIFEST.md', 'CONNECT.md', 'README.md', 'check.mjs', 'theme.js']) cpSync(f, `site/${f}`);
+for (const f of ['core.css', 'core.min.css', 'core.rules.json', ...PALETTES.flatMap(p => [`core-${p}.min.css`, `core-${p}.rules.json`]), 'MANIFEST.md', 'CONNECT.md', 'README.md', 'check.mjs', 'theme.js', 'subset.mjs', 'full.js']) cpSync(f, `site/${f}`);
 for (const d of ['manifest', 'demo']) cpSync(d, `site/${d}`, { recursive: true });
 cpSync('src/site-index.html', 'site/index.html');
 // what crawlers and agents look for at the root of a site, and the page for an address that leads nowhere
@@ -223,7 +227,7 @@ mkdirSync('site/skills/prastora-layout', { recursive: true });
 writeFileSync('site/skills/prastora-layout/SKILL.md', readFileSync('src/SKILL.md', 'utf8').replaceAll('{{VERSION}}', VERSION));
 // site/v<tag>/: what each release tag holds of the core, as it was then, for addresses that name a release
 import { execFileSync } from 'node:child_process';
-const RELEASED = ['core.css', 'core.min.css', ...PALETTES.map(p => `core-${p}.min.css`), 'MANIFEST.md', 'CONNECT.md', 'README.md', 'check.mjs', 'theme.js', 'fonts', 'manifest'];
+const RELEASED = ['core.css', 'core.min.css', 'core.rules.json', ...PALETTES.flatMap(p => [`core-${p}.min.css`, `core-${p}.rules.json`]), 'MANIFEST.md', 'CONNECT.md', 'README.md', 'check.mjs', 'theme.js', 'subset.mjs', 'full.js', 'fonts', 'manifest'];
 for (const tag of execFileSync('git', ['tag', '-l', 'v*'], { encoding: 'utf8' }).split('\n').filter(Boolean)) {
   const held = execFileSync('git', ['ls-tree', '--name-only', tag], { encoding: 'utf8' }).split('\n');
   const files = RELEASED.filter(f => held.includes(f));

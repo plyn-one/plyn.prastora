@@ -129,6 +129,11 @@ kola = "usie"
 "file:src/palette/paper.css" = { faza = "dadzienaść", rola = "prajava" }
 "file:core-paper.min.css" = { faza = "ściah", rola = "prajava" }
 "file:site/core-paper.min.css" = { faza = "asadak", rola = "prajava" }
+"file:subset.mjs" = { faza = "ściah", rola = "sens" }
+"file:subset.test.mjs" = { faza = "ściah", rola = "sens" }
+"file:full.js" = { faza = "ściah", rola = "sens" }
+"file:site/subset.mjs" = { faza = "asadak", rola = "prajava" }
+"file:site/full.js" = { faza = "asadak", rola = "prajava" }
 "file:src/palette/crimson.css" = { faza = "dadzienaść", rola = "prajava" }
 "file:core-crimson.min.css" = { faza = "ściah", rola = "prajava" }
 "file:site/core-crimson.min.css" = { faza = "asadak", rola = "prajava" }

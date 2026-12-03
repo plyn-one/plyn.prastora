@@ -32,6 +32,7 @@ jobs:
           set -euo pipefail
           mkdir -p prastora-reports
           node --test check.test.mjs 2>&1 | tee prastora-reports/core.tap
+          node --test subset.test.mjs 2>&1 | tee prastora-reports/subset.tap
           if [[ -f modules/modules.test.mjs ]]; then
             node --test modules/modules.test.mjs 2>&1 | tee prastora-reports/modules.tap
           fi

@@ -11,7 +11,7 @@
 | Optional Ramonak adapter | maps Ramonak's established data/template contracts to the public Prastora markup/modules | new CMS, second SEO authority, site-specific Twig glue, visual styling |
 | Individual site | own templates, brand CSS, composition, copy and enabled modules | forks of upstream core or another owner's private code |
 
-A site selects Prastora and optionally Ramonak. **Prastora cannot depend on Ramonak.** Any other backend may render compatible HTML. Dependencies are opt-in; unused maps/video must not download SDKs, scripts or CSS. The site pins immutable release versions; no per-site profiles.
+A site selects Prastora and optionally Ramonak. **Prastora cannot depend on Ramonak.** Any other backend may render compatible HTML. Dependencies are opt-in; unused maps/video must not download SDKs, scripts or CSS. The site pins immutable release versions; no per-site profiles: nobody cuts or edits the core for a site. The one derived form allowed is a page's first-paint rules, chosen per page by the core's own `subset.mjs` from the index written beside the pinned core by `node subset.mjs` (`core*.rules.json`), with the whole core still linked for print and let into the screen by `full.js` (CONNECT.md, "First paint without waiting for the core").
 
 ## Contract for agents
 

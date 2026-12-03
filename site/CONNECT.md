@@ -25,6 +25,20 @@ Any one of these.
 ```
 The first stylesheet linked must be the core: the check reads the frames from it. A page with other colours links the core built with its palette, `core-<palette>.min.css`, instead (see MANIFEST.md).
 
+### First paint without waiting for the core (optional)
+
+A server that builds its pages may give each page, inline, only the core's rules that page can use, so its first paint waits for no stylesheet. The index of a core's rules, `core.rules.json` (`core-<palette>.rules.json`), is written beside the core by `node subset.mjs core.min.css` (variants.mjs does it for the cores it builds; the indexes are not kept in git), and `subset.mjs` chooses from it: `select(index, atoms(elements))`. A rule is kept when every element, class, id and attribute one of its selectors names is on the page, so states, both colour schemes, every frame and print come with what they style; the choice is always as much as the page uses, never less. The backend repeats only that choice (the index holds what each rule needs); the index is never written by hand and never cut for a site. The page then holds, in this order:
+
+```html
+<style data-prastora-core>/* the rules select() chose, starting with the core's first comment */</style>
+<link rel="stylesheet" href="core.min.css" media="print" data-prastora-full>
+<!-- the project's own stylesheet, as before -->
+…
+<script src="full.js" defer></script>
+```
+
+The whole core, linked for print, never holds the first paint; `full.js` lets it serve the screen once it has arrived, for what scripts add later. Without scripts the inline rules style everything the page holds. The check reads the frames from the linked core as before. `subset.test.mjs` proves on every demo and module page, in each frame, light and dark, and in print, that the chosen rules compute the same style as the whole core.
+
 ## 2. Read the manifest
 
 `MANIFEST.md`, and only the section of `manifest/` the page needs. From the repository at `v0.1.7`, or `https://cdn.jsdelivr.net/gh/plyn-one/plyn.prastora@v0.1.7/MANIFEST.md`.
@@ -56,6 +70,10 @@ The check prints JSON: `ok`, the pages printed, and problems, each with a `fix`.
 The check serves the input pages and their linked local core on a temporary loopback HTTP origin. This lets CSS alpha outlines load under the same origin and CORS rules as a real site; opening a file directly in a browser does not provide that origin. Missing or failed resources are reported as `resource-load`.
 
 If Chromium cannot be installed where you work, say so in your report and hand over the page unchecked; do not call it checked.
+
+## Site composition contract
+
+For independently styled sites and optional content engines, read [the target site composition contract](https://github.com/plyn-one/plyn.prastora/blob/main/docs/site-contract.md). Its `site` checker mode is not available in the currently released checker; the strict manifest still applies until #1129 lands.
 
 ## Colours and type of a project
 

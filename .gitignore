@@ -1,2 +1,6 @@
 lab/*/
 lab/index.html
+# indexes of the cores' rules, written by variants.mjs or node subset.mjs beside a core
+*.rules.json
+site/*.rules.json
+node_modules/
