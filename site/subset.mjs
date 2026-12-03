@@ -74,7 +74,6 @@ function needsOfSelector(sel) {
   const add = atom => { for (const a of alts) a.add(atom); };
   let i = 0;
   const name = () => { const m = /^-?(?:[_a-zA-Z]|\P{ASCII})(?:[-_a-zA-Z0-9]|\P{ASCII})*/u.exec(sel.slice(i)); i += m ? m[0].length : 0; return m ? m[0] : ''; };
-  const unused = () => { const m = /^-?[_a-zA-Z -￿][-_a-zA-Z0-9 -￿]*/.exec(sel.slice(i)); i += m ? m[0].length : 0; return m ? m[0] : ''; };
   let compoundStart = true;
   while (i < sel.length) {
     const c = sel[i];
@@ -136,7 +135,7 @@ export function index(css) {
   const wrapperId = new Map([['', 0]]);
   const items = [];
   const idOf = chain => {
-    const key = chain.join('\u0000');
+    const key = chain.join('|');
     if (!wrapperId.has(key)) { wrapperId.set(key, wrappers.length); wrappers.push(chain); }
     return wrapperId.get(key);
   };
@@ -172,7 +171,7 @@ export function atoms(elements) {
   return out;
 }
 
-// node subset.mjs core.min.css [core-paper.min.css …]: writes the index of each core beside it, as *.rules.json
+// node subset.mjs core.min.css [core-paper.min.css ...]: writes the index of each core beside it, as *.rules.json
 if (typeof process !== 'undefined' && process.argv[1] && import.meta.url === new URL(`file://${process.argv[1].replace(/\\/g, '/').replace(/^\/?/, '/')}`).href) {
   const { readFileSync, writeFileSync } = await import('node:fs');
   for (const core of process.argv.slice(2)) {
