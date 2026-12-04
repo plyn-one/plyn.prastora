@@ -10,6 +10,7 @@ Work: Plyń Laba #1134. These files are a source-level module draft; passing CI 
 | Languages | `languages.css` | optional `languages.js` (stable option width, close on choice/escape/outside click) | The backend owns language URLs/current page |
 | Video | `video.css` | optional `video.js` (click-to-embed) | The site supplies an optimized local cover and a trusted video URL |
 | Map | `map.css` | optional `map.js` (click-to-load) | The site supplies a static preview, verified coordinates and a licensed tile service |
+| Search | `search.css` | none | The backend owns the index, the results, the words marked and the pages (Ramonak: `/<lang>/search`) |
 
 Minimal markup:
 
@@ -20,6 +21,8 @@ Minimal markup:
 </div></header>
 <details data-pr-languages><summary>English</summary><ul><li><a href="/en/" aria-current="page">English</a></li><li><a href="/fr/" hreflang="fr">Français</a></li></ul></details>
 <div data-pr-news><article class="pr-news__item"><time datetime="2026-11-21">21 November 2026</time><h2><a href="/news">News</a></h2><p>A description.</p></article></div>
+<form data-pr-search role="search" action="/en/search" method="get"><input type="search" name="q" aria-label="Search the site"><button>Search</button></form>
+<ol data-pr-found><li><a href="/en/page">A page <mark>found</mark></a><p>Its passage, the words <mark>found</mark> marked.</p></li></ol>
 <form data-pr-form method="post" action="/your-backend/submit"><div class="pr-form__field"><label for="email">Email</label><input id="email" type="email" name="email" required></div><button>Send</button></form>
 ```
 

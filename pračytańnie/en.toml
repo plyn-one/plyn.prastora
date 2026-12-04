@@ -55,6 +55,8 @@
 "file:modules/header.css" = "draft site module: modules/header.css"
 "file:modules/header.js" = "draft site module: modules/header.js"
 "file:modules/forms.css" = "draft site module: modules/forms.css"
+"file:modules/search.css" = "draft site module: a site's own search, the field with its button (data-pr-search) and the pages found (data-pr-found) with the words marked at the size of their text"
+"file:modules/example-search.html" = "browser fixture of the search module: a results page with marked words in titles and passages, and pages of results"
 "file:modules/example-service.html" = "independently styled sample site for checking the optional modules"
 "file:modules/example-editorial.html" = "independently styled sample site for checking the optional modules"
 "file:modules/keyboard-guide.js" = "browser preview supporting illustration or keyboard guidance"

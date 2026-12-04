@@ -1,0 +1,17 @@
+/* Presentation only. A site's own search: the field with its button, and the pages found, each its title (a link) and a
+   passage with the words found marked (the core keeps a mark of running text at the size of its text). */
+[data-pr-search]{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;max-inline-size:var(--pr-search-width,44rem);padding:.35rem .35rem .35rem 1rem;border:1px solid var(--pr-search-border,var(--line,#687879));border-radius:var(--pr-search-radius,.7rem);background:var(--pr-search-bg,var(--paper,#fff))}
+[data-pr-search] input{flex:1 1 12rem;min-inline-size:0;min-block-size:2.8rem;padding:.5rem 0;border:0;background:transparent;color:inherit;font:inherit}
+[data-pr-search] input:focus-visible{outline:none}
+[data-pr-search]:focus-within{outline:3px solid var(--pr-focus,#bd6419);outline-offset:2px}
+[data-pr-search] button{min-block-size:2.8rem;padding:.5rem 1.2rem;border:1px solid transparent;border-radius:calc(var(--pr-search-radius,.7rem) - .25rem);background:var(--pr-search-button-bg,var(--accent,#15545c));color:var(--pr-search-button-ink,var(--on-accent,#fff));font:inherit;font-weight:700;cursor:pointer}
+[data-pr-search] button:focus-visible{outline:3px solid var(--pr-focus,#bd6419);outline-offset:2px}
+[data-pr-found]{display:grid;gap:1.6rem;margin:0;padding:0;list-style:none}
+[data-pr-found] > li{display:grid;gap:.3rem;min-inline-size:0}
+[data-pr-found] > li > a{font-size:var(--pr-found-title-size,1.15rem);font-weight:700;line-height:1.35;text-wrap:pretty}
+[data-pr-found] > li > p{margin:0}
+[data-pr-found] a:focus-visible,.pr-search__pages a:focus-visible{outline:3px solid var(--pr-focus,#bd6419);outline-offset:3px}
+.pr-search__count{color:var(--quiet,currentColor)}
+.pr-search__pages{display:flex;flex-wrap:wrap;gap:.6rem}
+.pr-search__pages a{display:inline-grid;place-items:center;min-inline-size:2.6rem;min-block-size:2.6rem;border:1px solid var(--line,#687879);border-radius:.4rem;text-decoration:none}
+.pr-search__pages a[aria-current=page]{border-color:var(--accent,#15545c);color:var(--accent,#15545c);font-weight:700}
