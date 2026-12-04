@@ -25,9 +25,10 @@ function readTo(s, i, stops) {
     const c = s[i];
     if (c === '"' || c === "'") { i = skipString(s, i); continue; }
     if (c === '/' && s[i + 1] === '*') { i = s.indexOf('*/', i + 2) + 1; continue; }
+    // a stop at depth 0 ends the reading before it could close a bracket, so ')' and ']' end what they close
+    if (depth === 0 && stops.includes(c)) return i;
     if (c === '(' || c === '[') depth++;
     else if (c === ')' || c === ']') depth--;
-    else if (depth === 0 && stops.includes(c)) return i;
   }
   return i;
 }
