@@ -39,6 +39,10 @@ A server that builds its pages may give each page, inline, only the core's rules
 
 The whole core, linked for print, never holds the first paint; `full.js` lets it serve the screen once it has arrived, for what scripts add later. Without scripts the inline rules style everything the page holds. The check reads the frames from the linked core as before. `subset.test.mjs` proves on every demo and module page, in each frame, light and dark, and in print, that the chosen rules compute the same style as the whole core.
 
+### The width of a picture (optional)
+
+The first comment of a core declares its frames: for each, the windows it holds (`from`, `to`, rem of the window), its `units` and `cols`, how its canvas follows the window (`grow`: `"pure"`, `{"share": k}`, `{"cap": rem}`, `{"slow": k}`), its `gutter` (the page's inline padding) and the `gap` between the columns of a canvas, both in rem of the page. A server that builds pages may give an img the `sizes` of the block it is in from these: the canvas is `units - 2 × gutter` rem wide, a column `(width - (cols - 1) × gap) / cols`, a block of n columns `n × column + (n - 1) × gap`, nested canvases each within their block, `data-x` in landscape and wide, `data-xp` on portrait, `data-xw` on wide; a rem of the page is the canvas's width divided by `units`. A lazy picture may begin its sizes with `auto`.
+
 ## 2. Read the manifest
 
 `MANIFEST.md`, and only the section of `manifest/` the page needs. From the repository at `v0.1.7`, or `https://cdn.jsdelivr.net/gh/plyn-one/plyn.prastora@v0.1.7/MANIFEST.md`.

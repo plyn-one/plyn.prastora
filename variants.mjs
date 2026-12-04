@@ -116,11 +116,12 @@ ${placement(12, 'data-x').replace(/^/gm, '  ')}
 `;
 
 function css(v) {
-  const frames = v.frames.map((f, i) => ({ ...f, start: Math.max(f.from, 20), to: v.frames[i + 1]?.from ?? null }));
+  // a frame's gutter (the page's inline padding) and the gap between the columns of its canvas (--s1), in rem of the page
+  const frames = v.frames.map((f, i) => ({ ...f, start: Math.max(f.from, 20), to: v.frames[i + 1]?.from ?? null, gutter: f.name === 'portrait' ? 1 : 2, gap: 1.5 }));
   const block = f => [
     // the root size is the window's share, unrounded, so the page follows the window smoothly; the canvas is exactly
     // `units` rem
-    `  :root { --units: ${f.units}; --cols: ${f.cols}; --text-cols: ${f.name === 'portrait' ? 1 : 2}; --gutter: ${f.name === 'portrait' ? '1rem' : '2rem'}; font-size: calc(${canvasExpr(f)} / ${f.units}); }`,
+    `  :root { --units: ${f.units}; --cols: ${f.cols}; --text-cols: ${f.name === 'portrait' ? 1 : 2}; --gutter: ${f.gutter}rem; font-size: calc(${canvasExpr(f)} / ${f.units}); }`,
     // what the rounding leaves (under a sixtieth) is made up by scaling the canvas as a picture: the page follows the
     // window smoothly, with no step at each quarter pixel, while its text is laid out at the exact size (only for a
     // canvas given in vw: rem here would be read at the rounded size)
@@ -131,9 +132,9 @@ function css(v) {
     // portrait's own values come last, so they are not undone by its general rules above
     f.name === 'portrait' ? portraitOverrides : '',
   ].filter(Boolean).join('\n');
-  // /*! keeps this comment through minifiers: the check reads the frames from it
+  // /*! keeps this comment through minifiers: the check reads the frames from it, and a server the width of a picture's columns
   const head = `/*! prastora core v${VERSION}, variant ${v.id}: ${v.title}. Built by variants.mjs from lab/variants.json; edit src/base.css or the variant, not this file.
-   frames (rem of the window): ${JSON.stringify(frames.map(({ name, from, to, units, cols, grow }) => ({ name, from, to, units, cols, grow })))} */\n`;
+   frames (rem of the window): ${JSON.stringify(frames.map(({ name, from, to, units, cols, grow, gutter, gap }) => ({ name, from, to, units, cols, grow, gutter, gap })))} */\n`;
   // every frame's rules hold only within its windows; the root size of the first frame is also the default
   const when = f => ['screen', f.from > 0 && `(width >= ${f.from}rem)`, f.to && `(width < ${f.to}rem)`].filter(Boolean).join(' and ');
   const frameCss = `@layer frame {\n` + block(frames[0]).split('\n')[0] + '\n' + frames.map(f =>
