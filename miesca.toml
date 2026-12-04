@@ -53,7 +53,7 @@ kola = "usie"
 "file:modules/header.css" = { faza = "dadzienaść", rola = "sens" }
 "file:modules/header.js" = { faza = "dadzienaść", rola = "sens" }
 "file:modules/forms.css" = { faza = "dadzienaść", rola = "sens" }
-"file:modules/search.css" = { faza = "dadzienasć", rola = "sens" }
+"file:modules/search.css" = { faza = "dadzienaść", rola = "sens" }
 "file:modules/example-search.html" = { faza = "ściah", rola = "prajava" }
 "file:modules/example-service.html" = { faza = "ściah", rola = "prajava" }
 "file:modules/example-editorial.html" = { faza = "ściah", rola = "prajava" }
