@@ -99,6 +99,8 @@ const FIX = {
   'off-grid': 'something in a gridded block is sized outside the vocabulary; borders and odd sizes push lines off',
   'shaped-overflow': 'shorten the text of the figure',
   'basics': 'give the page lang and a title, and every picture words for those who cannot see it',
+  'image-unsized': 'give the img width and height (its pixels, or its proportion), so the page does not jump while it loads',
+  'link-purpose': 'links that read the same lead to different pages: name each by where it leads (its own words, or aria-label with them)',
   'print-pages': 'each sheet should print as one page: a sheet overflows on paper, or something outside the sheets prints',
 };
 
@@ -215,6 +217,20 @@ function inspect({ VOCAB, siteMode }) {
     }
     if (links.length > 1 && !seen.has('x-default')) add('site-seo', document.documentElement, 'multilingual pages need x-default');
     if (head.querySelectorAll('meta[name="robots"]').length > 1) add('site-seo', document.documentElement, 'duplicate robots meta');
+    // a picture keeps its place before it loads: the img gives its width and height, or its proportion comes from the style
+    for (const im of document.querySelectorAll('img')) {
+      if (getComputedStyle(im).aspectRatio === 'auto') add('image-unsized', im, 'img without width and height');
+    }
+    // links that read the same lead to the same page, so a reader who hears only the links can tell them apart
+    const purpose = new Map();
+    for (const a of document.querySelectorAll('a[href]')) {
+      if (!shown(a) || a.closest('[aria-hidden=true]')) continue;
+      const name = (a.getAttribute('aria-label') ?? a.textContent).replace(/\s+/g, ' ').trim().toLowerCase();
+      if (!name) continue;
+      const to = new URL(a.getAttribute('href'), location.href).href.replace(/#.*$/, '');
+      if (!purpose.has(name)) purpose.set(name, to);
+      else if (purpose.get(name) !== to) add('link-purpose', a, `"${name}" leads to ${to} and elsewhere`);
+    }
   }
   for (const im of document.querySelectorAll('img:not([alt])')) add('basics', im, 'img without alt (alt="" for a picture that only decorates)');
   for (const sv of document.querySelectorAll('svg')) {

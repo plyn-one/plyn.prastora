@@ -80,7 +80,8 @@ const close=ctx.close.bind(ctx);ctx.close=async(...a)=>{for(const p of ctx.pages
         .replace('</head>', '<meta name="description" content="Site checker regression"><link rel="canonical" href="https://example.test/regression"><link rel="stylesheet" href="brand.css"></head>')
         .replace('<body>', '<body class="brand" data-backend="ramonak"><main>')
         .replace('</body>', '</main></body>')
-        .replace('<p>', '<p style="color:#123456">');
+        .replace('<p>', '<p style="color:#123456">')
+        .replace('<img ', '<img width="80" height="120" ');
       await writeFile(join(pageDir, 'branded.html'), branded);
       const strict = await execute(process.execPath, [join(root, 'check.mjs'), join(pageDir, 'branded.html')], { cwd: root, timeout: 60000 }).catch(e => e);
       assert.equal(strict.code, 1);
@@ -111,6 +112,16 @@ const close=ctx.close.bind(ctx);ctx.close=async(...a)=>{for(const p of ctx.pages
       const badSeo = await execute(process.execPath, [join(root, 'check.mjs'), join(pageDir, 'branded-bad-seo.html'), '--site'], { cwd: root, timeout: 60000 }).catch(e => e);
       assert.equal(badSeo.code, 1);
       assert.ok(JSON.parse(badSeo.stdout).problems.some(p => p.rule === 'site-seo'));
+      // an img without its size, and two links that read the same but lead to different pages, fail site mode
+      const unsized = branded.replace('<img width="80" height="120" ', '<img ')
+        .replace('</main>', '<p><a href="/one">Read more</a> <a href="/two">Read more</a> <a href="/one#top">Read more</a></p></main>');
+      await writeFile(join(pageDir, 'branded-unsized.html'), unsized);
+      const unsizedCheck = await execute(process.execPath, [join(root, 'check.mjs'), join(pageDir, 'branded-unsized.html'), '--site'], { cwd: root, timeout: 60000 }).catch(e => e);
+      assert.equal(unsizedCheck.code, 1);
+      const unsizedProblems = JSON.parse(unsizedCheck.stdout).problems;
+      assert.ok(unsizedProblems.some(p => p.rule === 'image-unsized' && p.fix), JSON.stringify(unsizedProblems).slice(0, 1500));
+      assert.ok(unsizedProblems.some(p => p.rule === 'link-purpose' && p.fix && p.detail.includes('read more')), JSON.stringify(unsizedProblems).slice(0, 1500));
+      assert.ok(!unsizedProblems.some(p => p.rule === 'link-purpose' && p.at?.endsWith('a:nth-of-type(3)')), 'the same page by another fragment is the same purpose');
       const missingResource = branded.replace('src="art/vase%20shape.svg"', 'src="art/not-found.svg"');
       await writeFile(join(pageDir, 'branded-missing-resource.html'), missingResource);
       const resourceCheck = await execute(process.execPath, [join(root, 'check.mjs'), join(pageDir, 'branded-missing-resource.html'), '--site'], { cwd: root, timeout: 60000 }).catch(e => e);
@@ -276,5 +287,28 @@ test('every minified core holds the rules of its sources', async () => {
     }
   } finally {
     await browser.close();
+  }
+});
+
+test('the coloured text of every palette reads on its surfaces, by the build guard and by the check', async () => {
+  const { failures } = await import('./src/contrast.mjs');
+  const core = await readFile(join(root, 'core.css'), 'utf8');
+  const palettes = (await readdir(join(root, 'src', 'palette'))).filter(f => f.endsWith('.css')).map(f => f.slice(0, -4));
+  assert.deepEqual(failures(core), [], 'the base tokens');
+  for (const p of palettes) assert.deepEqual(failures(core + '\n' + await readFile(join(root, 'src', 'palette', `${p}.css`), 'utf8')), [], p);
+  assert.ok(failures(core + ':root { --accent: light-dark(oklch(0.75 0.1 35), oklch(0.4 0.1 35)); }').length >= 4, 'a pale accent fails in both schemes');
+  // the browser's own check agrees: the accent on the paper, a raised and an accent surface, light and dark
+  const dir = await mkdtemp(join(tmpdir(), 'prastora-palette-'));
+  try {
+    for (const p of palettes) {
+      await writeFile(join(dir, `core-${p}.min.css`), await readFile(join(root, `core-${p}.min.css`), 'utf8'));
+      await writeFile(join(dir, `${p}.html`), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Palette ${p}</title><link rel="stylesheet" href="core-${p}.min.css"></head><body><div data-l="page"><div data-l="stack"><p data-tone="accent">Accent text on the paper of the page.</p><div data-surface="raised"><p data-tone="accent">Accent text on a raised surface.</p></div><div data-surface="accent"><p data-tone="accent">Accent text on an accent surface.</p></div><div data-surface="solid"><p>Text on a solid band of the accent.</p></div></div></div></body></html>`);
+    }
+    const run = await execute(process.execPath, [join(root, 'check.mjs'), ...palettes.map(p => join(dir, `${p}.html`))], { cwd: root, timeout: 120000 }).catch(e => e);
+    const reports = [].concat(JSON.parse(run.stdout));
+    const contrast = reports.flatMap(r => (r.problems ?? []).filter(x => x.rule === 'contrast').map(x => `${r.page}: ${x.at} ${x.detail} ${x.where}`));
+    assert.deepEqual(contrast, [], 'the check finds no pale text where the guard passed');
+  } finally {
+    await rm(dir, { recursive: true, force: true });
   }
 });

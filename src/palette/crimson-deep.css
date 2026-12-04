@@ -4,7 +4,7 @@
   :root {
     --paper:     light-dark(oklch(1 0 0),            oklch(0.19 0.004 270));
     --ink:       light-dark(oklch(0.24 0.012 270),   oklch(0.94 0.004 270));
-    --accent:    light-dark(oklch(0.46 0.21 17),     oklch(0.66 0.21 17));
+    --accent:    light-dark(oklch(0.46 0.21 17),     oklch(0.67 0.21 17));
     --on-accent: light-dark(oklch(1 0 0),            oklch(0.19 0.004 270));
   }
 }

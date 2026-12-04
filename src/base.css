@@ -158,6 +158,12 @@
     font-size: var(--t-1); font-weight: 600; line-height: 1.35;
     color: var(--ink); background: var(--veil);
   }
+  /* in running text a mark without a tone is what HTML means by it, words marked for the reader (the words a search
+     found): the size and colour of its text, only a light accent behind it; with a tone it stays a label */
+  :where(p, dd, td, blockquote, figcaption, h1, h2, h3, h4, h5, h6) :where(mark:not([data-tone])) {
+    display: inline; padding: 0 .1em; border-radius: .2em;
+    font: inherit; color: inherit; background: color-mix(in oklch, var(--accent) 18%, transparent);
+  }
 }
 
 /*

@@ -206,6 +206,7 @@ kola = "usie"
 "file:demo/art/vase.svg" = { faza = "ściah", rola = "prajava" }
 "dir:src" = { faza = "dadzienaść", rola = "prajava" }
 "file:src/base.css" = { faza = "dadzienaść", rola = "prajava" }
+"file:src/contrast.mjs" = { faza = "ściah", rola = "sens" }
 "file:src/CONNECT.md" = { faza = "dadzienaść", rola = "prajava" }
 "dir:docs" = { faza = "dadzienaść", rola = "sens" }
 "file:docs/site-contract.md" = { faza = "dadzienaść", rola = "sens" }

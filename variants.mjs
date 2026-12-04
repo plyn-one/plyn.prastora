@@ -9,6 +9,7 @@
 // Everything inside the canvas is in units, so its composition holds exactly whatever the growth.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { index } from './subset.mjs';
+import { failures } from './src/contrast.mjs';
 
 // The version of a release lives here only. A release: set it, run this script, land, then tag v<VERSION>.
 // core.css, CONNECT.md and README.md are written from it, so no text names an old version.
@@ -200,6 +201,10 @@ for (const v of variants) {
     // each minified core has beside it the index of its rules (subset.mjs), from which a page's first-paint rules are
     // chosen: core.min.css and core.rules.json, core-<palette>.min.css and core-<palette>.rules.json
     const built = (name, text) => { writeFileSync(`${name}.min.css`, text); writeFileSync(`${name}.rules.json`, JSON.stringify(index(text))); };
+    // and none whose coloured text does not read on its surfaces (src/contrast.mjs)
+    const unreadable = [['core', css(v)], ...PALETTES.map(p => [`core-${p}`, css(v) + '\n' + readFileSync(`src/palette/${p}.css`, 'utf8')])]
+      .flatMap(([name, text]) => failures(text).map(f => `${name}: ${f}`));
+    if (unreadable.length) throw new Error('text too pale on its surface; darken (light) or lighten (dark) the colour:\n' + unreadable.join('\n'));
     built('core', minify(css(v)));
     // a palette is a part of its own in the sources and none in a page: each is built into a core of its own, so a page
     // links one stylesheet with the colours it wants

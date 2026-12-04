@@ -63,6 +63,7 @@
 "file:demo/index.html" = "the demonstration page: a picture bound to the heading and reaching into the next band, columns of the canvas"
 "dir:src" = "the sources the core is built from"
 "file:src/base.css" = "the part of the core that does not depend on frames: tokens, plain HTML styled, relations, surfaces, tones"
+"file:src/contrast.mjs" = "whether the coloured text of a palette reads on its surfaces (accent and tones on paper, raised and accent surfaces, on-accent on a solid band, 4.5:1, light and dark); variants.mjs builds no core that fails it"
 "file:variants.mjs" = "builds core.css from the frames of a variant, CONNECT.md and README.md from src/ with the version of the release, which lives in it only, the published tree site/ with a folder for each release tag written from that tag, and a lab page for each variant"
 "dir:lab" = "the lab: variants of frames compared on the same page"
 "file:lab/variants.json" = "the variants of frames: where each frame begins, its units and columns, and how its canvas follows the window"
