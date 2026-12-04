@@ -180,6 +180,23 @@ test('site module selection, native fallback and on-demand third-party resources
     await page.locator('[data-pr-video-link]').click();
     assert.match((await videoRequest).url(), /\/embed\//);
 
+    // the site's own search: the field and its button in one row, the words found at the size of their text
+    remote.length = 0;
+    await page.goto(origin + '/modules/example-search.html');
+    await page.waitForLoadState('networkidle');
+    const offset = await page.locator('[data-pr-search]').evaluate(form => {
+      const input = form.querySelector('input').getBoundingClientRect(), button = form.querySelector('button').getBoundingClientRect();
+      return Math.abs((input.top + input.bottom) / 2 - (button.top + button.bottom) / 2);
+    });
+    assert.ok(offset < 2, 'the field and its button share one row');
+    const marks = await page.locator('[data-pr-found] mark').evaluateAll(all => all.map(m => getComputedStyle(m).display === 'inline'
+      && getComputedStyle(m).fontSize === getComputedStyle(m.parentElement).fontSize));
+    assert.ok(marks.length >= 5 && marks.every(Boolean), 'the words found keep the size of their text, in titles and passages');
+    assert.equal(await page.locator('[data-pr-found]').evaluate(ol => getComputedStyle(ol).listStyleType), 'none');
+    await page.locator('[data-pr-search] input').focus();
+    assert.notEqual(await page.locator('[data-pr-search]').evaluate(form => getComputedStyle(form).outlineStyle), 'none', 'the field shows where the keyboard is');
+    assert.deepEqual(remote, [], 'the search page loads nothing from elsewhere');
+
     const noScript = await browser.newContext({ javaScriptEnabled: false });
     const fallback = await noScript.newPage();
     await fallback.goto(origin + '/modules/example-service.html');
