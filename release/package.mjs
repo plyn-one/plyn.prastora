@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 // CI candidate only. No tag or release is created.
 const root='prastora-release-v0.2.0-rc1';
 const core=['core.css','core.min.css','core-cobalt.min.css','core-crimson.min.css','core-crimson-deep.min.css','core-paper.min.css','MANIFEST.md','LICENSE','check.mjs','theme.js'];
-const modules=['header.css','header.js','forms.css','news.css','languages.css','languages.js','video.css','video.js','map.css','map.js','map-style.json','map-preview.svg','video-poster.svg','news-illustration.svg','README.md','video.md','map.md'];
+const modules=['header.css','header.js','forms.css','news.css','languages.css','languages.js','video.css','video.js','map.css','map.js','route.js','map-style.json','map-preview.svg','video-poster.svg','news-illustration.svg','README.md','video.md','map.md'];
 if(!readFileSync('check.mjs','utf8').includes('site-seo')||!existsSync('modules/modules.test.mjs'))throw Error('site checker or module tests absent');
 for(const f of [...core,...modules.map(x=>'modules/'+x)])if(!existsSync(f))throw Error('missing asset '+f);
 rmSync(root,{recursive:true,force:true});

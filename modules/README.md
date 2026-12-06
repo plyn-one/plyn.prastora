@@ -9,6 +9,7 @@ Work: Plyń Laba #1134. These files are a source-level module draft; passing CI 
 | News cards | `news.css` | none | The backend owns items, dates, URLs, pagination |
 | Languages | `languages.css` | optional `languages.js` (stable option width, close on choice/escape/outside click) | The backend owns language URLs/current page |
 | Video | `video.css` | optional `video.js` (click-to-embed) | The site supplies an optimized local cover and a trusted video URL |
+| Route | none | optional `route.js` (the visitor's own maps) | The site supplies verified coordinates; the default for a place, see [map.md](map.md) |
 | Map | `map.css` | optional `map.js` (click-to-load) | The site supplies a static preview, verified coordinates and a licensed tile service |
 | Search | `search.css` | none | The backend owns the index, the results, the words marked and the pages (Ramonak: `/<lang>/search`) |
 

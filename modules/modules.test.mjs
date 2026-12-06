@@ -211,3 +211,26 @@ test('site module selection, native fallback and on-demand third-party resources
     await new Promise(ok => server.close(ok));
   }
 });
+
+test('the route link: the maps of the visitor\'s system, the site\'s own href elsewhere', async () => {
+  const { routePlatform, routeHref, enhanceRoutes } = await import('./route.js');
+  assert.equal(routePlatform({ userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) Chrome/131 Mobile' }), 'android');
+  assert.equal(routePlatform({ userAgentData: { platform: 'Android' }, userAgent: 'Mozilla/5.0 (X11; Linux x86_64)' }), 'android');
+  assert.equal(routePlatform({ userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) Safari/604.1' }), 'apple');
+  assert.equal(routePlatform({ platform: 'MacIntel', userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)' }), 'apple');
+  assert.equal(routePlatform({ userAgentData: { platform: 'Windows' }, userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)' }), 'web');
+  assert.equal(routeHref(51.76068, 19.44539, 'apple'), 'https://maps.apple.com/?daddr=51.76068,19.44539');
+  assert.equal(routeHref(51.76068, 19.44539, 'android', 'Legal Status (Łódź)'),
+    'geo:51.76068,19.44539?q=51.76068,19.44539(' + encodeURIComponent('Legal Status (Łódź)') + ')');
+  assert.equal(routeHref(51.76068, 19.44539, 'web'), 'https://www.google.com/maps/dir/?api=1&destination=51.76068%2C19.44539');
+  assert.equal(routeHref(NaN, 19, 'apple'), null);
+  assert.equal(routeHref(91, 19, 'android'), null);
+  const link = (route) => ({ dataset: { prRoute: route }, href: 'https://www.google.com/maps/dir/?api=1&destination=1%2C2' });
+  const links = [link('51.76068,19.44539'), link('nowhere')];
+  const root = { querySelectorAll: () => links };
+  enhanceRoutes(root, 'web');
+  assert.match(links[0].href, /^https:\/\/www\.google\.com\//, 'elsewhere the site\'s href stays');
+  enhanceRoutes(root, 'android');
+  assert.equal(links[0].href, 'geo:51.76068,19.44539?q=51.76068,19.44539');
+  assert.match(links[1].href, /^https:\/\/www\.google\.com\//, 'a link without a place keeps its href');
+});
