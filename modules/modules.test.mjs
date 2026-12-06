@@ -76,12 +76,7 @@ test('site module selection, native fallback and on-demand third-party resources
     await page.locator('[data-pr-languages] summary').click();
     await page.locator('#news-title').click();
     assert.equal(await page.locator('[data-pr-languages]').getAttribute('open'), null);
-    assert.equal(await page.locator('[data-pr-map-preview] img').count(), 1);
-    assert.equal(await page.locator('[data-pr-map-enable]').count(), 1);
-    assert.equal(await page.locator('[data-pr-map-enable]').evaluate(e=>e.tagName), 'BUTTON');
-    assert.equal(await page.locator('[data-pr-map]').getAttribute('data-pr-map-style'), 'map-style.json');
     assert.equal(await page.locator('[data-pr-languages] .pr-language__current').textContent(), 'Français');
-    assert.equal(await page.locator('[data-pr-map-enable]').getAttribute('data-pr-map-preview'), '');
     assert.equal(await page.locator('[data-pr-video-link] img').count(), 1);
     for(const width of [900,2100]){
       await page.setViewportSize({width,height:900});
@@ -106,7 +101,7 @@ test('site module selection, native fallback and on-demand third-party resources
 
     await page.goto(origin + '/modules/example-editorial.html');
     await page.waitForLoadState('networkidle');
-    assert.deepEqual(remote, [], 'a news-only site must not load video/map assets');
+    assert.deepEqual(remote, [], 'a news-only site must not load video assets');
     assert.equal(await page.locator('script').count(), 0);
     assert.equal(await page.locator('[data-pr-news] .pr-news__item').count(), 3);
     for (const width of [320, 390, 768, 900, 1280, 2100, 2700]) {
@@ -139,40 +134,7 @@ test('site module selection, native fallback and on-demand third-party resources
     }
 
     await page.goto(origin + '/modules/example-service.html');
-    await page.route('https://unpkg.com/**', route => route.abort());
-    const mapRequest = page.waitForEvent('request', req => req.url().includes('unpkg.com/maplibre-gl@5.0.0'));
-    await page.locator('[data-pr-map-enable]').click();
-    assert.match((await mapRequest).url(), /maplibre-gl/);
-    await page.waitForFunction(() => document.querySelector('[data-pr-map-status]')?.textContent.includes('Interactive map unavailable'));
-    assert.match(await page.locator('[data-pr-map-status]').textContent(), /Interactive map unavailable/);
-    assert.equal(await page.locator('[data-pr-map-preview]').isVisible(), true);
-    const previewBox=await page.locator('[data-pr-map-preview]').boundingBox();
-    const stageBox=await page.locator('.pr-map__stage').boundingBox();
-    assert.ok(Math.abs(previewBox.x-stageBox.x)<1 && Math.abs(previewBox.y-stageBox.y)<1,
-      'preview must share the same stage position as the interactive map');
-    const canvasBox=await page.locator('[data-pr-map-canvas]').evaluate(el=>{
-      const css=getComputedStyle(el);return {position:css.position};
-    });
-    assert.equal(canvasBox.position,'absolute');
-    assert.equal(await page.locator('[data-pr-map] a[href^="https://www.openstreetmap.org/"]').count(), 1);
-
-    // Success path without a live tile provider: a controllable MapLibre stub
-    // confirms that activation replaces the poster inside one stable stage.
-    await page.unroute('https://unpkg.com/**');
-    await page.route('https://unpkg.com/maplibre-gl@5.0.0/dist/maplibre-gl.js', route =>
-      route.fulfill({ status: 200, contentType: 'text/javascript', body:
-        'window.maplibregl={Map:class{constructor(o){this.container=o.container} once(e,cb){if(e==="load")setTimeout(cb,0)}addControl(){}resize(){}},NavigationControl:class{}};' }));
-    await page.route('https://unpkg.com/maplibre-gl@5.0.0/dist/maplibre-gl.css', route =>
-      route.fulfill({ status: 200, contentType: 'text/css', body: '' }));
-    await page.goto(origin + '/modules/example-service.html');
-    const stageBefore=await page.locator('.pr-map__stage').boundingBox();
-    await page.locator('[data-pr-map-preview]').click();
-    await page.waitForFunction(() => document.querySelector('[data-pr-map-status]')?.textContent === 'Interactive map loaded.');
-    assert.equal(await page.locator('[data-pr-map-preview]').isVisible(), false);
-    assert.equal(await page.locator('[data-pr-map-canvas]').isVisible(), true);
-    const stageAfter=await page.locator('.pr-map__stage').boundingBox();
-    assert.ok(Math.abs(stageBefore.height-stageAfter.height)<0.5 &&
-      Math.abs(stageBefore.width-stageAfter.width)<0.5,'loaded map must not enlarge the stage');
+    assert.match(await page.locator('a[data-pr-route]').getAttribute('href'), /^https:\/\/www\.google\.com\/maps\/dir\//, 'a computer keeps the directions in the browser');
 
     await page.goto(origin + '/modules/example-service.html');
     await page.route('https://www.youtube-nocookie.com/**', route => route.abort());
@@ -201,7 +163,7 @@ test('site module selection, native fallback and on-demand third-party resources
     const fallback = await noScript.newPage();
     await fallback.goto(origin + '/modules/example-service.html');
     assert.equal(await fallback.locator('[data-pr-video-link][href^="https://www.youtube.com/watch"]').count(), 1);
-    assert.equal(await fallback.locator('[data-pr-map] a[href^="https://www.openstreetmap.org/"]').count(), 1);
+    assert.equal(await fallback.locator('a[data-pr-route][href^="https://www.google.com/maps/dir/"]').count(), 1);
     await fallback.locator('[data-pr-languages] summary').click();
     assert.equal(await fallback.locator('[data-pr-languages]').getAttribute('open'), '');
     await noScript.close();

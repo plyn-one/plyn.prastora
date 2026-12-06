@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Prastora · Service and real modules</title>
-<meta name="description" content="Frame-composed sample service with header, language chooser, news cards, form, video and map.">
+<meta name="description" content="Frame-composed sample service with header, language chooser, news cards, form, video and a route link.">
 <link rel="canonical" href="https://plyn-prastora.pages.dev/try/1119-modules/example-service.html">
 <link rel="stylesheet" href="../core.css">
 <link rel="stylesheet" href="header.css"><link rel="stylesheet" href="forms.css">
 <link rel="stylesheet" href="news.css"><link rel="stylesheet" href="languages.css">
-<link rel="stylesheet" href="video.css"><link rel="stylesheet" href="map.css">
+<link rel="stylesheet" href="video.css">
 <style>
 :root{--pr-header-bg:#173f45;--pr-header-ink:#fff;--pr-focus:#e88729;--pr-news-border:#7b9b9a;--pr-news-bg:#fff}
 body{background:#e8f2ee;color:#17383c}
@@ -33,7 +33,7 @@ footer{padding:2rem;background:#173f45;color:#fff}
 </style>
 <script type="module" src="header.js"></script><script type="module" src="languages.js"></script>
 <script type="module" src="video.js"></script>
-<script type="module" src="map.js"></script>
+<script type="module" src="route.js"></script>
 <script type="module" src="keyboard-guide.js"></script>
 </head>
 <body><div data-l="page">
@@ -42,7 +42,7 @@ footer{padding:2rem;background:#173f45;color:#fff}
 <nav class="pr-header__nav" aria-label="Primary"><ul>
 <li><a href="#news">News cards</a></li>
 <li><a href="#media">Video</a></li>
-<li><a href="#map">Map</a></li>
+<li><a href="#place">Route</a></li>
 <li><a href="#contact">Form</a></li>
 </ul></nav>
 <details data-pr-languages data-pr-language-demo><summary>English</summary><ul>
@@ -92,13 +92,8 @@ footer{padding:2rem;background:#173f45;color:#fff}
 <p>Play example activates a third-party video; opening the page alone must not.</p>
 <figure data-pr-video><a class="pr-video__link" data-pr-video-link href="https://www.youtube.com/watch?v=M7lc1UVf-VE" data-pr-embed="https://www.youtube-nocookie.com/embed/M7lc1UVf-VE" aria-label="Play YouTube embedded-player demonstration"><img src="video-poster.svg" alt="Illustrated video preview with a play symbol"></a>
 <figcaption>Video loads only after your action.</figcaption></figure></section>
-<section id="map" class="band"><h2>Map · MapLibre</h2><p>Click the map preview to activate the interactive map. If external map tiles are blocked, the static preview and address link remain available.</p>
-<section data-pr-map data-pr-map-lat="50.08" data-pr-map-lng="14.42" data-pr-map-zoom="12" data-pr-map-js="https://unpkg.com/maplibre-gl@5.0.0/dist/maplibre-gl.js" data-pr-map-css="https://unpkg.com/maplibre-gl@5.0.0/dist/maplibre-gl.css" data-pr-map-style="map-style.json">
-<div class="pr-map__stage"><button type="button" class="pr-map__preview pr-map__enable" data-pr-map-enable data-pr-map-preview aria-label="Activate interactive map of Prague"><img src="map-preview.svg" alt=""><span class="pr-map__hint">Click the map to explore</span></button>
-<div class="pr-map__canvas" data-pr-map-canvas hidden></div></div>
-<p class="pr-map__status" data-pr-map-status role="status"></p>
-<a href="https://www.openstreetmap.org/?mlat=50.08&amp;mlon=14.42">View example location without interactive map</a>
-</section></section>
+<section id="place" class="band"><h2>Route · Маршрут</h2><p>One link to the visitor's own maps: Apple Maps on Apple devices, the chosen maps app on Android, Google Maps directions elsewhere and without JavaScript.</p>
+<p><a data-pr-route="50.08,14.42" data-pr-route-name="Example" href="https://www.google.com/maps/dir/?api=1&amp;destination=50.08%2C14.42">Get directions</a></p></section>
 <section id="contact" class="band"><h2>Form · Форма</h2>
 <form data-pr-form action="#contact" method="get"><div class="pr-form__field"><label for="sample-email">Email</label><input id="sample-email" type="email" name="email" autocomplete="email" required></div>
 <div class="pr-form__field"><label for="sample-message">Message</label><textarea name="message" id="sample-message" required></textarea></div>

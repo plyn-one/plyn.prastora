@@ -21,13 +21,9 @@ kola = "usie"
 "file:site/try/1119-modules/video-poster.svg" = { faza = "asadak", rola = "prajava" }
 "file:site/try/1119-modules/video.css" = { faza = "asadak", rola = "prajava" }
 "file:site/try/1119-modules/video.js" = { faza = "asadak", rola = "prajava" }
-"file:site/try/1119-modules/map.js" = { faza = "asadak", rola = "prajava" }
 "file:site/try/1119-modules/keyboard-guide.js" = { faza = "asadak", rola = "prajava" }
 "file:site/try/1119-modules/languages.css" = { faza = "asadak", rola = "prajava" }
 "file:site/try/1119-modules/languages.js" = { faza = "asadak", rola = "prajava" }
-"file:site/try/1119-modules/map-preview.svg" = { faza = "asadak", rola = "prajava" }
-"file:site/try/1119-modules/map.css" = { faza = "asadak", rola = "prajava" }
-"file:site/try/1119-modules/map-style.json" = { faza = "asadak", rola = "prajava" }
 "dir:site/try/1119-modules" = { faza = "dadzienaść", rola = "prajava" }
 "file:site/try/1119-modules/header.css" = { faza = "asadak", rola = "prajava" }
 "file:site/try/1119-modules/header.js" = { faza = "asadak", rola = "prajava" }
@@ -44,12 +40,8 @@ kola = "usie"
 "file:modules/modules.test.mjs" = { faza = "ściah", rola = "sens" }
 "file:modules/languages.css" = { faza = "dadzienaść", rola = "sens" }
 "file:modules/languages.js" = { faza = "ściah", rola = "prajava" }
-"file:modules/map-preview.svg" = { faza = "ściah", rola = "prajava" }
-"file:modules/map.css" = { faza = "dadzienaść", rola = "sens" }
-"file:modules/map.js" = { faza = "dadzienaść", rola = "sens" }
-"file:modules/map.md" = { faza = "dadzienaść", rola = "sens" }
+"file:modules/route.md" = { faza = "dadzienaść", rola = "sens" }
 "file:modules/route.js" = { faza = "dadzienaść", rola = "sens" }
-"file:modules/map-style.json" = { faza = "ściah", rola = "prajava" }
 "dir:modules" = { faza = "dadzienaść", rola = "sens" }
 "file:modules/header.css" = { faza = "dadzienaść", rola = "sens" }
 "file:modules/header.js" = { faza = "dadzienaść", rola = "sens" }

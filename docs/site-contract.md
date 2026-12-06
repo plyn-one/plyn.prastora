@@ -7,7 +7,7 @@
 | Component | Owns | Excludes |
 | --- | --- | --- |
 | Prastora core | frame/canvas layout, CSS tokens, semantic presentation, browser checking | content, routing, SEO metadata generation, storage, publication and form processing |
-| Optional Prastora modules | accessible header/navigation/form UI, maps, video shell, news cards, language chooser | persistent data, translation, backend operations, site branding |
+| Optional Prastora modules | accessible header/navigation/form UI, a route link, video shell, news cards, language chooser | persistent data, translation, backend operations, site branding |
 | Optional Ramonak adapter | maps Ramonak's established data/template contracts to the public Prastora markup/modules | new CMS, second SEO authority, site-specific Twig glue, visual styling |
 | Individual site | own templates, brand CSS, composition, copy and enabled modules | forks of upstream core or another owner's private code |
 
@@ -45,7 +45,7 @@ For this public Prastora repository the executor for source/module browser regre
 
 1. Existing strict-mode demos remain valid.
 2. Two visually distinct sites and a headerless one-page site must validate in the browser-based `site` checker; keyboard traps, missing resources and wrong SEO fail with fixes. In strict mode accidental overflow still fails, while in site mode intentional horizontal scrolling requires independent visual acceptance.
-3. Unselected map/video assets produce no network requests.
+3. Unselected video assets produce no network requests.
 4. Accessible modules work with keyboard and appropriate script-free fallback.
 5. A real Ramonak integration validates one SEO head, languages, a submitted form, news pagination, footer-year rollover and staging noindex.
 6. A static site validates the same markup contract without Ramonak. Integration changes require pinned upstream releases and independent tests before Michalevic adoption.
