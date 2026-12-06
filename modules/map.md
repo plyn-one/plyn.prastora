@@ -18,7 +18,9 @@ The name is the label of the pin on Android; keep it without parentheses. The sc
 ## Optional MapLibre map module
 
 An interactive map loads a library and a tile service from elsewhere; use it only where visitors need to explore
-the surroundings, not to find one address.
+the surroundings, not to find one address. It does not run under Trusted Types: `map.js` adds MapLibre's script by
+its src and MapLibre writes markup itself, so a site that uses it turns them off for itself (Ramonak config
+`trusted_types` by site key) or gives them a policy of its own.
 
 Load `map.css` and the optional `map.js` module only on a page with
 a map. MapLibre itself, map styles and tiles are not loaded until the
