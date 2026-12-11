@@ -13,4 +13,4 @@ Plain HTML and CSS, no build step, no JavaScript. Pages are written with a close
 
 Release `v0.1.7`. The framework is under the MIT License ([LICENSE](LICENSE)). It uses the system's own font and loads none.
 
-`AGENTS.md`, `miesca.toml`, `śled.toml` and `pračytańnie/` belong to Plyń, the system this repository is a place of; they are not needed to use the framework.
+`AGENTS.md`, `miesca.toml` and `pračytańnie/` belong to Plyń, the system this repository is a place of; they are not needed to use the framework.
