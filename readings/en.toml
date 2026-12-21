@@ -3,7 +3,6 @@ entry = "plyn.prastora: the web page layout framework of Plyń, made first for a
 directions = "Page layout an agent gets right on the first or second try and can prove: layout set per frame and scaling as a whole within it, with a closed vocabulary of attributes, devices of print layout that fluid web layout could not hold (columns, initial letters, text round shapes, words placed on pictures, documents and blanks the same on screen and paper), and a check by rendering."
 
 [parts]
-"file:AGENTS.md" = "what an agent is told to expect before it starts"
 "file:place.toml" = "the place's group on the map, its directions and the folders it leaves unread"
 "dir:readings" = "the readings of this place, one file per language"
 "file:readings/en.toml" = "the readings of this place in English"
