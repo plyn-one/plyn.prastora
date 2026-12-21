@@ -231,9 +231,10 @@ for (const f of ['robots.txt', 'llms.txt', '404.html', 'ard.json']) cpSync(`src/
 // root, named by robots.txt and the front page: the site's publisher takes no folder whose name starts with a dot.
 mkdirSync('site/skills/prastora-layout', { recursive: true });
 writeFileSync('site/skills/prastora-layout/SKILL.md', readFileSync('src/SKILL.md', 'utf8').replaceAll('{{VERSION}}', VERSION));
-// site/v<tag>/: what each release tag holds of the core, as it was then, for addresses that name a release
+// site/v<tag>/: what each release tag holds of the core, as it was then, for addresses that name a release; the README
+// of a tag, which told of the repository as it was then, stays in the tag
 import { execFileSync } from 'node:child_process';
-const RELEASED = ['core.css', 'core.min.css', 'core.rules.json', ...PALETTES.flatMap(p => [`core-${p}.min.css`, `core-${p}.rules.json`]), 'MANIFEST.md', 'CONNECT.md', 'README.md', 'check.mjs', 'theme.js', 'subset.mjs', 'full.js', 'fonts', 'manifest'];
+const RELEASED = ['core.css', 'core.min.css', 'core.rules.json', ...PALETTES.flatMap(p => [`core-${p}.min.css`, `core-${p}.rules.json`]), 'MANIFEST.md', 'CONNECT.md', 'check.mjs', 'theme.js', 'subset.mjs', 'full.js', 'fonts', 'manifest'];
 for (const tag of execFileSync('git', ['tag', '-l', 'v*'], { encoding: 'utf8' }).split('\n').filter(Boolean)) {
   const held = execFileSync('git', ['ls-tree', '--name-only', tag], { encoding: 'utf8' }).split('\n');
   const files = RELEASED.filter(f => held.includes(f));
