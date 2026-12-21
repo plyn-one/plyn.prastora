@@ -1,12 +1,12 @@
-["apisańnie"]
-"uvachod" = "plyn.prastora: the web page layout framework of Plyń, made first for agents. A page is laid out the way a picture is composed: for each class of screen (a frame: phone, landscape screen, wide screen, and print on A4) its layout is set once on a canvas of fixed units and columns, and within the frame the whole layout scales with the window, so every element keeps its place against every other. Plain HTML and CSS, a manifest an agent reads in parts, and a check that renders a page in every frame and on paper and tells the agent what to fix."
-"kirunak" = "Page layout an agent gets right on the first or second try and can prove: layout set per frame and scaling as a whole within it, as A-Rozum/prastora began, with a closed vocabulary of attributes, devices of print layout that fluid web layout could not hold (columns, initial letters, text round shapes, words placed on pictures, documents and blanks the same on screen and paper), and a check by rendering. Made anew: A-Rozum/prastora and the prototype at plyn-css-proto.pages.dev are sources, not material moved here."
+[description]
+entry = "plyn.prastora: the web page layout framework of Plyń, made first for agents. A page is laid out the way a picture is composed: for each class of screen (a frame: phone, landscape screen, wide screen, and print on A4) its layout is set once on a canvas of fixed units and columns, and within the frame the whole layout scales with the window, so every element keeps its place against every other. Plain HTML and CSS, a manifest an agent reads in parts, and a check that renders a page in every frame and on paper and tells the agent what to fix."
+directions = "Page layout an agent gets right on the first or second try and can prove: layout set per frame and scaling as a whole within it, with a closed vocabulary of attributes, devices of print layout that fluid web layout could not hold (columns, initial letters, text round shapes, words placed on pictures, documents and blanks the same on screen and paper), and a check by rendering."
 
-["samaadrasavańnie"]
-"file:AGENTS.md" = "the orientation of this place, written by plyn.dojlid"
-"file:miesca.toml" = "the registry of this place"
-"dir:pračytańnie" = "the readings of this place, one file per language"
-"file:pračytańnie/en.toml" = "the readings of this place in English"
+[parts]
+"file:AGENTS.md" = "what an agent is told to expect before it starts"
+"file:place.toml" = "the place's group on the map, its directions and the folders it leaves unread"
+"dir:readings" = "the readings of this place, one file per language"
+"file:readings/en.toml" = "the readings of this place in English"
 "file:core.css" = "the core stylesheet, built by variants.mjs: three screen frames and a print frame, each a canvas of fixed units and columns that scales as a whole, with margins beyond it; plain HTML styled, the relations and the devices of print"
 "file:MANIFEST.md" = "the manifest for agents, read before laying a page out: frames, the canvas, the relations, the common patterns, and which section of manifest/ to read for what"
 "file:check.mjs" = "the rendering check: strict closed vocabulary or --site for authored styling and technical SEO; portrait and landscape in light and dark, A4 print, remote HTTP pages; --extended frame edges, --axe local accessibility engine, --html local Nu; real Tab, resources and contrast, fixes in JSON"
