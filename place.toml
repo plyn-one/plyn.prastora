@@ -1,0 +1,2 @@
+# visitors open the site, sites link the core and its palettes, agents read the texts, GitHub runs the release
+outside = ["README.md", "CONNECT.md", "LICENSE", "readings", "site", "core-crimson.min.css", "core-crimson-deep.min.css", "release/package.mjs"]
