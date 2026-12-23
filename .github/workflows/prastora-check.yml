@@ -1,6 +1,6 @@
 name: Prastora browser check
 
-# Fixed browser executor for the public Plyń repository: GitHub Actions + Playwright.
+# Fixed browser executor for the public Plyn repository: GitHub Actions + Playwright.
 on:
   push:
     branches:

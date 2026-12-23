@@ -1,6 +1,6 @@
 # Site composition contract v1.0 (target)
 
-**Scope:** Plyń Laba #1119/#1124. This describes the target API, not capabilities already shipped in v0.1.7. Checker implementation is #1129, modules are #1134, Ramonak adapter is #1139, downstream adoption is #1144. This document is the single owner of the shared boundary; implementations must not replicate its definitions.
+**Scope:** Plyn Laba #1119/#1124. This describes the target API, not capabilities already shipped in v0.1.7. Checker implementation is #1129, modules are #1134, Ramonak adapter is #1139, downstream adoption is #1144. This document is the single owner of the shared boundary; implementations must not replicate its definitions.
 
 ## Responsibility and dependencies
 

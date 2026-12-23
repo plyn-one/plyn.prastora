@@ -215,7 +215,7 @@ for (const v of variants) {
 writeFileSync('lab/index.html', labIndex());
 for (const f of ['CONNECT.md', 'README.md']) writeFileSync(f, readFileSync(`src/${f}`, 'utf8').replaceAll('{{VERSION}}', VERSION));
 
-// site/: the whole tree of https://plyn-prastora.pages.dev, which Klučnik publishes from main (pages baseline)
+// site/: the whole tree of https://plyn-prastora.pages.dev, which Klucnik publishes from main (pages baseline)
 // and work pages from any commit (pages publish, path try/<name>/). Written here from the sources, never by hand,
 // except site/try/.
 import { cpSync, rmSync, readdirSync } from 'node:fs';

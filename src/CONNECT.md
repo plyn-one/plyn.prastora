@@ -9,7 +9,7 @@ Any one of these.
 
 - **By the release tag, nothing copied:** `https://cdn.jsdelivr.net/gh/plyn-one/plyn.prastora@v{{VERSION}}/core.min.css` (minified by the CDN; `core.css` is the readable one)
 - **Copied file:** put `core.min.css` in the project's static files, taken from the repository at tag `v{{VERSION}}` (`core.css` is the same, with its comments and spacing, for reading). The minified files hold the same rules as `core.css` (and its palette), which `check.test.mjs` compares rule by rule, so a page is checked against the file it links only.
-- **In a place of Plyń:** add the repository as the submodule `prastora/`, pinned at a commit on its main branch, and link `prastora/core.css`.
+- **In a place of Plyn:** add the repository as the submodule `prastora/`, pinned at a commit on its main branch, and link `prastora/core.css`.
 
 ```html
 <!doctype html>
