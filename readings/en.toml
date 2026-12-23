@@ -58,6 +58,7 @@ directions = "Page layout an agent gets right on the first or second try and can
 "file:src/base.css" = "the part of the core that does not depend on frames: tokens, plain HTML styled, relations, surfaces, tones"
 "file:src/contrast.mjs" = "whether the coloured text of a palette reads on its surfaces (accent and tones on paper, raised and accent surfaces, on-accent on a solid band, 4.5:1, light and dark); variants.mjs builds no core that fails it"
 "file:variants.mjs" = "builds core.css from the frames of a variant, CONNECT.md and README.md from src/ with the version of the release, which lives in it only, the published tree site/ with a folder for each release tag written from that tag, and a lab page for each variant"
+"file:made.json" = "what variants.mjs made and of what, written as it runs (made.mjs); the check of the repository finds by it a made file left behind by its source, and running variants.mjs mends it"
 "dir:lab" = "the lab: variants of frames compared on the same page"
 "file:lab/variants.json" = "the variants of frames: where each frame begins, its units and columns, and how its canvas follows the window"
 "file:demo/longread.html" = "a longread laid out with devices of print: a cover with words on its picture, a headline set by hand, an initial letter, justified columns with a pulled quote, text round a shape, a picture reaching into the margin, a staggered dialogue"

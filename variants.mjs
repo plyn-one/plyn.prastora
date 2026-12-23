@@ -7,6 +7,7 @@
 // {"cap": rem} (the canvas stops growing there), {"slow": k} (past the start
 // of the frame the canvas takes k of what the window grows). What the window has beyond the canvas is margin.
 // Everything inside the canvas is in units, so its composition holds exactly whatever the growth.
+import './made.mjs';   // first: it tells what the rest reads and writes
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { index } from './subset.mjs';
 import { failures } from './src/contrast.mjs';
